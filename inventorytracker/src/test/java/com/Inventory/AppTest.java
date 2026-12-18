@@ -1,4 +1,4 @@
-package com.johad;
+package com.Inventory;
 
 import static org.junit.Assert.assertTrue;
 

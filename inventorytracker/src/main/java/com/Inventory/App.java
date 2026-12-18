@@ -1,4 +1,4 @@
-package com.johad;
+package com.Inventory;
 
 /**
  * Hello world!
