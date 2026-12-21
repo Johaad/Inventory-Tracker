@@ -1,21 +1,21 @@
 package com.Inventory;
 
 
-public class Item{
+public class Item {
 
 
-    private int numberItems;
+    private int amountItems;
     private String name;
     private int warningLow;
 
-    public Item(int numberItems, String name, int warningLow){
+    public Item(int amountItems, String name, int warningLow){
 
-        if(numberItems < 0 || warningLow < 1){
+        if(amountItems < 0 || warningLow < 1){
             throw new IllegalArgumentException("Kan inte ha negativa parameter");
         }
 
 
-    this.numberItems = numberItems;
+    this.amountItems = amountItems;
     this.name = name;
     this.warningLow = warningLow;
 
@@ -26,12 +26,28 @@ public class Item{
 
 
 
-    public int getnumberItems(){
+    public int getAmountItems(){
 
-        return this.numberItems;
+        return this.amountItems;
     }
 
-    
+
+    public String getItemName(){
+
+        return this.name;
+
+    }
+
+    public void increaseAmount(int amount){
+
+        if(amount < 0){
+            throw new IllegalArgumentException("Amount can't be negative");
+        }
+
+        amountItems += amount;
+
+
+    }
 
 
 
