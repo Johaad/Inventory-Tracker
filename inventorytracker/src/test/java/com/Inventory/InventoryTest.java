@@ -14,4 +14,25 @@ public class InventoryTest {
 
     }
   
+    
+    @Test(expected = IllegalArgumentException.class)
+    public void negativeParameterTest(){
+
+        Inventory inv = new Inventory();
+
+         Item x = new Item(10,"Banana", 5);
+
+
+        inv.addItem(x);
+
+
+        inv.takeItemAmount(-1, x);
+
+    }
+
+
+
+
+
+
 }

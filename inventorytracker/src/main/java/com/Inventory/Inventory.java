@@ -17,11 +17,13 @@ public class Inventory  {
 
     }
 
-    public boolean getItem(Item item){
+    public Boolean getItem(Item item){
 
         if(inventory.containsKey(item.getItemName())){
 
+            System.out.print(item.getItemName()+ ": ");
             return true;
+            
         }
 
         return false;
@@ -53,6 +55,28 @@ public class Inventory  {
 
         }
 
+
+
+    }
+
+
+    public void takeItemAmount(int amount, Item item){
+
+        if(!inventory.containsKey(item.getItemName()) || amount > item.getAmountItems() || amount < 0){
+
+            throw new IllegalArgumentException("Item is not in Inventory, or illegal parameter value");
+
+
+        }else{
+
+            inventory.get(item.getItemName()).decreaseAmount(amount);
+
+            if(item.getAmountItems() == 0){
+                inventory.remove(item.getItemName());
+            }
+
+
+        }
 
 
     }

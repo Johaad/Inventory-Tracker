@@ -20,6 +20,15 @@ public class ItemTest {
     }
 
 
+    @Test(expected = IllegalArgumentException.class)
+    public void negativeTakeItem(){
+
+        Item item = new Item(10, "apa",2);
+
+        item.decreaseAmount(-1);
+
+    }
+
 
     
 }

@@ -50,6 +50,28 @@ public class Item {
     }
 
 
+    public void decreaseAmount(int amount){
+
+        if(amount > this.amountItems || amount < 0){
+
+            throw new IllegalArgumentException("Parameter value too high");
+
+        }else{
+
+            this.amountItems -= amount;
+
+            if(this.amountItems <= warningLow){
+
+                System.out.println("Warning stock is getting low, items left: " + this.amountItems);
+
+            }
+
+
+        }
+
+    }
+
+
 
 }
 
