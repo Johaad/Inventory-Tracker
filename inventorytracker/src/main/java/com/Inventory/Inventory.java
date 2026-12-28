@@ -7,6 +7,8 @@ import java.util.HashMap;
 
 public class Inventory  {
 
+    private int size;
+
     private  Map<String, Item> inventory;
 
 
@@ -14,6 +16,7 @@ public class Inventory  {
     public Inventory(){
 
         this.inventory = new HashMap<>();
+        this.size = 0 ;
 
     }
 
@@ -30,15 +33,30 @@ public class Inventory  {
 
     }
 
+    public int getItemAmount(Item item){
+
+        if(!getItem(item)){
+            throw new IllegalArgumentException();
+        }
+
+        return inventory.get(item.getItemName()).getAmountItems();
+
+
+
+    }
+
+
+
     public void addItem(Item item){
 
         if(!getItem(item)){
 
             inventory.put(item.getItemName(), item);
+            size ++;
 
         }else{
 
-            inventory.put(item.getItemName(), item);
+            inventory.get(item.getItemName()).increaseAmount(item.getAmountItems());
             
         }
 
@@ -84,7 +102,9 @@ public class Inventory  {
     
 
 
-
+        public int size(){
+            return size;
+        }
 
 }
 

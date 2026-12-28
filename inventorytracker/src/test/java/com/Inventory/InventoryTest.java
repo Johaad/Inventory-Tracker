@@ -1,6 +1,9 @@
 package com.Inventory;
 
 import static org.junit.Assert.*;
+
+import javax.swing.plaf.basic.BasicInternalFrameTitlePane;
+
 import org.junit.Test;
 
 
@@ -30,7 +33,22 @@ public class InventoryTest {
 
     }
 
+     @Test
+     public void addItem(){
 
+        Inventory inv = new Inventory();
+
+        Item banana = new Item(5, "Bananan" , 2);
+        Item banan = new Item(2, "Bananan", 2);
+
+
+        inv.addItem(banana);
+        inv.addItem(banan);
+
+        assertEquals(7, inv.getItemAmount(banana));
+        assertEquals(1, inv.size());
+
+     }
 
 
 
