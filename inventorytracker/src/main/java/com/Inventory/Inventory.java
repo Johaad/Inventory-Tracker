@@ -1,7 +1,9 @@
 package com.Inventory;
 import java.util.Map;
-
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Iterator;
 
 
 
@@ -20,7 +22,7 @@ public class Inventory  {
 
     }
 
-    public Boolean getItem(Item item){
+    public Boolean contains(Item item){
 
         if(inventory.containsKey(item.getItemName())){
 
@@ -35,7 +37,7 @@ public class Inventory  {
 
     public int getItemAmount(Item item){
 
-        if(!getItem(item)){
+        if(!contains(item)){
             throw new IllegalArgumentException();
         }
 
@@ -49,7 +51,7 @@ public class Inventory  {
 
     public void addItem(Item item){
 
-        if(!getItem(item)){
+        if(!contains(item)){
 
             inventory.put(item.getItemName(), item);
             size ++;
@@ -64,7 +66,7 @@ public class Inventory  {
     
     public void increaseItemAmount(Item item, int amount){
 
-        if(!getItem(item) || amount < 0){
+        if(!contains(item) || amount < 0){
             throw new IllegalArgumentException("Item is not in inventory or negative parameter");
         }else{
 
@@ -99,6 +101,34 @@ public class Inventory  {
 
     }
 
+
+        public List<Item> getAllLow(){
+
+            ArrayList<Item> list = new ArrayList<>();
+            
+
+            Iterator<Item> x = inventory.values().iterator();
+
+                while(x.hasNext()){
+                    Item item = x.next();
+
+                    if(item.isLow()){
+
+                        list.add(item);
+
+                    }
+                }
+
+                for(Item E: list){
+                    System.out.print(E + " är låg: ");
+                }
+            
+
+            return list;
+           
+
+
+        }
     
 
 

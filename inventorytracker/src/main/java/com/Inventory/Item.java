@@ -72,6 +72,31 @@ public class Item {
     }
 
 
+    public int getWarningLow(){
+        return warningLow;
+
+    }
+
+    public boolean isLow(){
+
+        if(this.getWarningLow() >= this.getAmountItems()){
+
+        return true;
+        }else{
+            return false;
+        }
+    }
+
+    public String toString(){
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(name);
+  
+
+        return sb.toString();
+
+
+    }
 
 }
 

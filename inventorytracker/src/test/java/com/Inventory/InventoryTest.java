@@ -50,6 +50,20 @@ public class InventoryTest {
 
      }
 
+     @Test
+     public void takeItemAmount(){
+
+        Inventory inv = new Inventory();
+
+        Item banana = new Item(5, "Bananan" , 2);
+
+        inv.addItem(banana);
+
+        inv.takeItemAmount(4, banana);
+
+        assertEquals(1, inv.getItemAmount(banana));
+
+     }
 
 
 

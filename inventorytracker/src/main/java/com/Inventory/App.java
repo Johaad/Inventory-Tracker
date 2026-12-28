@@ -12,11 +12,13 @@ public class App {
         
         Inventory inventory = new Inventory();
 
-        Item banana = new Item(5, "Banana", 2);
+        Item banana = new Item(2, "Banana", 2);
+        Item bananaa = new Item(1, "Ban", 2);
         inventory.addItem(banana);
+        inventory.addItem(bananaa);
         
 
-        inventory.takeItemAmount(5, banana);
+        inventory.getAllLow();
 
 
 
